@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /webmail
+
+Sitemap: https://www.aslawchambers.co.uk/sitemap.xml
