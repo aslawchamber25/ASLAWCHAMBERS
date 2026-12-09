@@ -93,12 +93,32 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Helper: Map Readiness Checklist practice area selection to #service option value
+  function mapPracticeAreaToService(practiceArea) {
+    const val = (practiceArea || '').toLowerCase();
+    if (val.includes('immigration') || val.includes('visa') || val.includes('citizenship')) {
+      return 'Immigration & Nationality';
+    }
+    if (val.includes('pakistan')) return 'UK-Pakistan Legal Desk';
+    if (val.includes('debt')) return 'Business Debt Recovery';
+    if (val.includes('commercial') || val.includes('contract')) return 'Business & Commercial';
+    if (val.includes('family') || val.includes('wills') || val.includes('lpa')) {
+      return 'Family & Matrimonial';
+    }
+    if (val.includes('tax') || val.includes('hmrc')) return 'Taxation & HMRC';
+    if (val.includes('oil') || val.includes('gas') || val.includes('energy')) {
+      return 'Oil, Gas, Energy & Commodities';
+    }
+    return 'Other Enquiry';
+  }
+
   // 4. Interactive Case & Document Readiness Assistant (Gemini AI)
   const aiForm = document.getElementById('aiAssistantForm');
   const aiOutput = document.getElementById('aiAssistantResult');
   const aiError = document.getElementById('aiAssistantError');
   const aiSubmitBtn = document.getElementById('aiAssistantSubmit');
   let latestAiPayload = null;
+  let latestPracticeArea = '';
 
   if (aiForm && aiOutput) {
     aiForm.addEventListener('submit', async (e) => {
@@ -126,7 +146,7 @@ document.addEventListener('DOMContentLoaded', () => {
       aiOutput.classList.add('is-loading');
 
       try {
-        const res = await fetch('/api/ai-assistant', {
+        const res = await fetch('ai-assistant.php', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ practiceArea, situation }),
@@ -138,7 +158,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }
 
         latestAiPayload = data;
-        renderAiReadinessResult(data);
+        latestPracticeArea = practiceArea;
+        renderAiReadinessResult(data, practiceArea);
       } catch (err) {
         if (aiError) {
           aiError.textContent =
@@ -157,27 +178,31 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  function renderAiReadinessResult(data) {
+  function renderAiReadinessResult(data, selectedPracticeArea) {
     if (!aiOutput) return;
     aiOutput.innerHTML = '';
+
+    const checklistItems = Array.isArray(data.checklist) ? data.checklist : [];
+    const routingNote = String(data.routingNote || '');
+    const formSummary = String(data.formSummary || '');
 
     const header = document.createElement('div');
     header.className = 'ai-result-header';
 
     const routeLabel = document.createElement('span');
     routeLabel.className = 'ai-routing-label';
-    routeLabel.textContent = `Routing Guidance: ${data.routingTrack || 'Initial Case Assessment'}`;
+    routeLabel.textContent = `Routing Guidance · ${selectedPracticeArea || 'Initial Case Assessment'}`;
 
     const summaryTitle = document.createElement('h3');
     summaryTitle.textContent = 'Prepared Case & Document Brief';
 
     const summaryP = document.createElement('p');
     summaryP.className = 'ai-summary-text';
-    summaryP.textContent = data.matterSummary || '';
+    summaryP.textContent = formSummary;
 
     const routeP = document.createElement('p');
     routeP.className = 'ai-routing-note';
-    routeP.textContent = data.routingExplanation || '';
+    routeP.textContent = routingNote;
 
     header.appendChild(routeLabel);
     header.appendChild(summaryTitle);
@@ -185,40 +210,20 @@ document.addEventListener('DOMContentLoaded', () => {
     header.appendChild(routeP);
     aiOutput.appendChild(header);
 
-    const cols = document.createElement('div');
-    cols.className = 'ai-result-columns';
-
     const docBox = document.createElement('div');
     docBox.className = 'ai-sub-panel';
     const docHeading = document.createElement('h4');
     docHeading.textContent = 'Document Checklist to Prepare';
     const docList = document.createElement('ul');
     docList.className = 'ai-checklist';
-    (Array.isArray(data.documentChecklist) ? data.documentChecklist : []).forEach((item) => {
+    checklistItems.forEach((item) => {
       const li = document.createElement('li');
       li.textContent = item;
       docList.appendChild(li);
     });
     docBox.appendChild(docHeading);
     docBox.appendChild(docList);
-
-    const stepBox = document.createElement('div');
-    stepBox.className = 'ai-sub-panel';
-    const stepHeading = document.createElement('h4');
-    stepHeading.textContent = 'Recommended Immediate Steps';
-    const stepList = document.createElement('ol');
-    stepList.className = 'ai-steps-list';
-    (Array.isArray(data.nextSteps) ? data.nextSteps : []).forEach((step) => {
-      const li = document.createElement('li');
-      li.textContent = step;
-      stepList.appendChild(li);
-    });
-    stepBox.appendChild(stepHeading);
-    stepBox.appendChild(stepList);
-
-    cols.appendChild(docBox);
-    cols.appendChild(stepBox);
-    aiOutput.appendChild(cols);
+    aiOutput.appendChild(docBox);
 
     const actionRow = document.createElement('div');
     actionRow.className = 'ai-result-actions';
@@ -229,11 +234,9 @@ document.addEventListener('DOMContentLoaded', () => {
     prefillBtn.textContent = 'Pre-Fill Callback Form';
     prefillBtn.addEventListener('click', () => {
       if (!latestAiPayload) return;
-      const docsText = (latestAiPayload.documentChecklist || [])
-        .map((d) => `- ${d}`)
-        .join('\n');
-      const composed = `${latestAiPayload.matterSummary}\n\nRouting Note: ${latestAiPayload.routingTrack}\n\nPrepared Document Checklist:\n${docsText}`;
-      prefillContactForm(latestAiPayload.recommendedServiceValue, composed);
+      const docsText = checklistItems.map((d) => `- ${d}`).join('\n');
+      const composed = `${formSummary}\n\nRouting Note: ${routingNote}\n\nPrepared Document Checklist:\n${docsText}`;
+      prefillContactForm(mapPracticeAreaToService(latestPracticeArea), composed);
     });
 
     const bookLink = document.createElement('a');

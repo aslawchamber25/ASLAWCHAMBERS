@@ -1,0 +1,15 @@
+src/worker.js
+server.js
+ai-assistant.php
+config.php
+package.json
+package-lock.json
+metadata.json
+wrangler.jsonc
+.gitignore
+.assetsignore
+.htaccess
+.gmp_cache/
+node_modules/
+bun.lock
+*.txt
