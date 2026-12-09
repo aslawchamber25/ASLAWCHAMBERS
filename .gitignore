@@ -1,0 +1,5 @@
+config.php
+.env
+.env.*
+node_modules/
+.gmp_cache/

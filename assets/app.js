@@ -700,11 +700,22 @@ function initAiChatbot(prefillContactForm) {
 
     const loadingBubble = appendChatBubble('model', 'Reviewing your query...');
 
+    const conversationDetails =
+      history.length > 1
+        ? history
+            .slice(-6)
+            .map((m) => `${m.role === 'user' ? 'Client' : 'Assistant'}: ${m.text}`)
+            .join('\n')
+        : trimmed;
+
     try {
-      const res = await fetch('/api/ai-chat', {
+      const res = await fetch('ai-assistant.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ messages: history }),
+        body: JSON.stringify({
+          area: 'Ask Chambers AI',
+          details: conversationDetails,
+        }),
       });
       const data = await res.json();
       if (!res.ok) {
