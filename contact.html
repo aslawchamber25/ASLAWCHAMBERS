@@ -6,9 +6,9 @@
   <title>Contact Us | AS Law Chambers Coventry (CV6 5GP)</title>
   <meta name="description" content="Contact AS Law Chambers at Office Unit 11, 243 Cross Road, Coventry, CV6 5GP. Call or WhatsApp +44 2476 991250 or book an online consultation." />
   <link rel="canonical" href="https://aslawchambers.co.uk" />
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -50,6 +50,7 @@
             <a href="commercial.html">Business &amp; Commercial</a>
             <a href="family.html">Family &amp; Matrimonial</a>
             <a href="disputes-tax.html">Disputes, Tax &amp; Retainers</a>
+            <a href="oil-gas.html">Oil, Gas, Energy &amp; Commodities</a>
           </div>
         </div>
         <a href="contact.html" class="nav-button">Contact Us</a>
@@ -92,10 +93,24 @@
               <p><a href="https://calendar.app.google/YmK5gDRqJs54yPmK7" target="_blank" rel="noopener noreferrer" class="gold-link">Select Date &amp; Time via Google Calendar &rarr;</a></p>
             </div>
           </div>
+          <div class="map-embed-wrap">
+            <div class="map-toolbar">
+              <div>
+                <strong>Coventry Office Map</strong>
+                <small>Office Unit 11, 243 Cross Road, Coventry, CV6 5GP</small>
+              </div>
+              <div class="map-mode-switch" role="group" aria-label="Map View Mode">
+                <button type="button" class="map-mode-btn is-active" data-maptype="roadmap">Map</button>
+                <button type="button" class="map-mode-btn" data-maptype="satellite">Satellite</button>
+              </div>
+            </div>
+            <div id="coventryMapContainer" class="map-frame-box"></div>
+          </div>
         </div>
 
         <div class="contact-form-box">
           <h3>Send Us a Message</h3>
+          <div id="formStatusBanner" class="form-status-banner" role="status" hidden></div>
           <form action="send-mail.php" method="post">
 
             <div class="form-group">
@@ -121,6 +136,9 @@
                 <option value="Business & Commercial">Business &amp; Commercial Support</option>
                 <option value="Family & Matrimonial">Family &amp; Matrimonial Support</option>
                 <option value="Disputes, Tax & Retainers">Disputes, Tax &amp; Retainers</option>
+                <option value="Taxation & HMRC">Taxation &amp; HMRC Support</option>
+                <option value="Oil, Gas, Energy & Commodities">Oil, Gas, Energy &amp; Commodities</option>
+                <option value="Other Enquiry">Other Legal Support Enquiry</option>
               </select>
             </div>
             <div class="form-group">
@@ -148,23 +166,6 @@
     <a href="https://wa.me/442476991250" target="_blank" rel="noopener noreferrer" class="float-btn float-wa"><span>WhatsApp</span></a>
   </div>
 
-  <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    menuToggle.addEventListener('click', () => {
-      const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
-      menuToggle.setAttribute('aria-expanded', !expanded);
-      mainNav.classList.toggle('open');
-    });
-  </script>
-<script>
-  const params = new URLSearchParams(window.location.search);
-  if (params.get('status') === 'sent') {
-    alert('Thank you. Your enquiry has been sent to AS Law Chambers. A member of our team will respond shortly.');
-  } else if (params.get('status') === 'error') {
-    alert('Sorry, there was an issue sending your message. Please call or WhatsApp us on +44 (0) 2476 991250.');
-  }
-</script>
-
+  <script src="assets/app.js" defer></script>
 </body>
 </html>

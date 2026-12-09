@@ -6,9 +6,9 @@
   <title>Privacy Policy &amp; Complaints Procedure | AS Law Chambers</title>
   <meta name="description" content="UK GDPR Privacy Notice, Data Protection Policy, and Client Complaints Procedure for AS Law Chambers Ltd (Company No. 16984405), Coventry." />
   <link rel="canonical" href="https://aslawchambers.co.uk" />
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -50,6 +50,7 @@
             <a href="commercial.html">Business &amp; Commercial</a>
             <a href="family.html">Family &amp; Matrimonial</a>
             <a href="disputes-tax.html">Disputes, Tax &amp; Retainers</a>
+            <a href="oil-gas.html">Oil, Gas, Energy &amp; Commodities</a>
           </div>
         </div>
         <a href="contact.html" class="nav-button">Contact Us</a>
@@ -116,14 +117,11 @@
     </div>
   </footer>
 
-  <script>
-    const menuToggle = document.getElementById('menuToggle');
-    const mainNav = document.getElementById('mainNav');
-    menuToggle.addEventListener('click', () => {
-      const expanded = menuToggle.getAttribute('aria-expanded') === 'true';
-      menuToggle.setAttribute('aria-expanded', !expanded);
-      mainNav.classList.toggle('open');
-    });
-  </script>
+  <div class="floating-actions">
+    <a href="tel:+442476991250" class="float-btn float-call"><span>Call Us</span></a>
+    <a href="https://wa.me/442476991250" target="_blank" rel="noopener noreferrer" class="float-btn float-wa"><span>WhatsApp</span></a>
+  </div>
+
+  <script src="assets/app.js" defer></script>
 </body>
 </html>

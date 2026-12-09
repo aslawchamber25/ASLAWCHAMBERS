@@ -1,0 +1,8 @@
+{
+  "name": "AS Law Chambers",
+  "description": "AS Law Chambers provides practical, confidential legal support services in Coventry and across the UK—specialising in Immigration, UK–Pakistan Legal Desk, Business Debt Recovery, Commercial & Family Law.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
